@@ -1,0 +1,84 @@
+<div class="min-h-screen bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 p-6">
+  <div class="max-w-6xl mx-auto bg-white shadow-2xl rounded-2xl p-6">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6 border-b pb-3">
+      <h2 class="text-2xl font-bold text-gray-700">Gestión de Tareas</h2>
+    </div>
+
+    <!-- Dashboard resumen -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 text-center">
+      <div class="bg-blue-100 p-4 rounded-xl shadow">
+        <p class="text-gray-600 text-sm">Total Tareas</p>
+        <h3 class="text-3xl font-bold text-blue-700">{{ totalTareas }}</h3>
+      </div>
+      <div class="bg-yellow-100 p-4 rounded-xl shadow">
+        <p class="text-gray-600 text-sm">Pendientes</p>
+        <h3 class="text-3xl font-bold text-yellow-700">{{ totalPendientes }}</h3>
+      </div>
+      <div class="bg-green-100 p-4 rounded-xl shadow">
+        <p class="text-gray-600 text-sm">Completadas</p>
+        <h3 class="text-3xl font-bold text-green-700">{{ totalCompletadas }}</h3>
+      </div>
+    </div>
+
+    <!-- Crear tarea y filtro -->
+    <div class="flex flex-wrap gap-3 mb-6 items-center">
+      <input pInputText class="flex-1" placeholder="Título" [(ngModel)]="tareaNueva.titulo" />
+      <input pInputText class="flex-1" placeholder="Descripción" [(ngModel)]="tareaNueva.descripcion" />
+      <button pButton label="Agregar" icon="pi pi-plus" class="p-button-success" (click)="crearTarea()"></button>
+
+      <div class="ml-auto">
+        <p-dropdown 
+          [options]="estados"
+          [(ngModel)]="filtroEstado"
+          placeholder="Filtrar por estado"
+          (onChange)="aplicarFiltro()"
+          [style]="{ width: '200px' }">
+        </p-dropdown>
+      </div>
+    </div>
+
+    <!-- Tabla -->
+    <p-table [value]="tareas" [paginator]="true" [rows]="5" responsiveLayout="scroll"
+             class="shadow-md rounded-xl overflow-hidden">
+      <ng-template pTemplate="header">
+        <tr class="bg-sky-100 text-gray-700">
+          <th>Título</th>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th class="text-center">Acciones</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-t>
+        <tr>
+          <td><input pInputText [(ngModel)]="t.titulo" /></td>
+          <td><input pInputText [(ngModel)]="t.descripcion" /></td>
+          <td>
+            <span [ngClass]="{
+              'text-yellow-600 font-semibold': t.estado === 'Pendiente',
+              'text-green-600 font-semibold': t.estado === 'Completada'
+            }">
+              {{ t.estado }}
+            </span>
+          </td>
+          <td class="text-center">
+            <button pButton icon="pi pi-save" class="p-button-rounded p-button-success mr-2"
+                    (click)="actualizarTarea(t)"></button>
+            <button pButton icon="pi pi-refresh" class="p-button-rounded p-button-warning mr-2"
+                    (click)="cambiarEstado(t)"></button>
+            <button pButton icon="pi pi-trash" class="p-button-rounded p-button-danger"
+                    (click)="eliminarTarea(t.id)"></button>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+        <div class="flex justify-between items-center mb-6 border-b pb-3">
+      <button pButton label="Cerrar sesión" icon="pi pi-sign-out"
+              class="p-button-rounded p-button-danger p-button-outlined"
+              (click)="logout()"></button>
+    </div>
+  </div>
+</div>

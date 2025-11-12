@@ -1,0 +1,38 @@
+<div class="flex justify-center items-center min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md">
+    <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Registro de Usuario</h2>
+
+    <form [formGroup]="form" (ngSubmit)="registrar()">
+      <!-- Nombre -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Nombre</label>
+        <input pInputText formControlName="nombre" placeholder="Tu nombre completo" class="w-full" />
+        <small *ngIf="f.nombre.touched && f.nombre.invalid" class="p-error">El nombre es obligatorio.</small>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Correo electrónico</label>
+        <input pInputText formControlName="email" placeholder="correo@ejemplo.com" class="w-full" />
+        <small *ngIf="f.email.touched && f.email.errors?.['required']" class="p-error">El correo es obligatorio.</small>
+        <small *ngIf="f.email.touched && f.email.errors?.['email']" class="p-error">Formato inválido.</small>
+      </div>
+
+      <!-- Contraseña -->
+      <div class="mb-4">
+        <label class="block text-sm font-medium mb-1">Contraseña</label>
+        <p-password formControlName="contrasena" [feedback]="false" toggleMask="true" placeholder="********" class="w-full" inputStyleClass="w-full" styleClass="w-full" />
+        <small *ngIf="f.contrasena.touched && f.contrasena.errors?.['required']" class="p-error">La contraseña es obligatoria.</small>
+        <small *ngIf="f.contrasena.touched && f.contrasena.errors?.['minlength']" class="p-error">
+          Debe tener al menos 6 caracteres.
+        </small>
+      </div>
+
+      <button pButton type="submit" label="Registrarse" [disabled]="loading" class="w-full" icon="pi pi-user-plus"></button>
+        <div class="text-center text-sm text-gray-600 pt-3">
+            ¿Ya tienes una cuenta?
+            <a href="/Login" class="text-blue-600 hover:underline font-medium">Inicia Sesión</a>
+        </div>
+    </form>
+  </div>
+</div>

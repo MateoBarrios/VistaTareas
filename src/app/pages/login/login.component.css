@@ -1,0 +1,19 @@
+:host ::ng-deep {
+  .p-password {
+    width: 100%;
+    display: block;
+    
+    input {
+      width: 100%;
+      padding-left: 2.5rem;
+    }
+  }
+
+  .p-input-icon-left > input {
+    padding-left: 2.5rem;
+  }
+
+  .p-button {
+    padding: 0.75rem;
+  }
+}
